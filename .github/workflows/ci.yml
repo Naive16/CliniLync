@@ -5,6 +5,7 @@ on:
     branches: [main, master, develop]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
 
 jobs:
   build-and-test:
@@ -16,13 +17,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
       - name: Install locked dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Type check (TypeScript)
         run: bun run lint
